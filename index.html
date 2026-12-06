@@ -133,19 +133,21 @@ input:focus {
 }
 
 .answer {
-  font-size: clamp(17px, 2.5vw, 25px);
-  font-weight: 900;
-  line-height: 1.5;
-  color: #ffffff;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.4;
+  color: white;
   text-align: center;
   text-shadow:
     0 0 8px #ff54c8,
-    0 0 18px #ff54c8,
-    0 0 30px #b52b89;
-  padding: 12px;
-  max-width: 90%;
-  overflow-wrap: break-word;
-  animation: answerGlow 2s infinite alternate;
+    0 0 18px #ff54c8;
+  width: 100%;
+  max-width: 100%;
+  padding: 3px;
+  box-sizing: border-box;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
 
 .shake {
@@ -305,14 +307,21 @@ button:active {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background:
-    radial-gradient(circle at center, #552044, #160b19 75%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  background:
+    linear-gradient(
+      rgba(12, 0, 15, 0.12),
+      rgba(12, 0, 15, 0.25)
+    ),
+    url("magic8-background.png") center center / cover no-repeat;
   padding: 25px;
   text-align: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .start-logo {
