@@ -25,30 +25,62 @@ body {
    PANTALLA DE INICIO
 ================================= */
 
+
+
 #startScreen {
   position: fixed;
   inset: 0;
   z-index: 1000;
   width: 100%;
   min-height: 100vh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   padding: 25px;
+  background:
+    radial-gradient(circle at 20% 20%, #63234f 0%, transparent 35%),
+    radial-gradient(circle at 80% 75%, #49205d 0%, transparent 35%),
+    linear-gradient(135deg, #100914, #241027, #100914);
+}
 
-  background-color: #160b19;
-  background-image:
-    linear-gradient(
-      rgba(12, 0, 15, 0.15),
-      rgba(12, 0, 15, 0.30)
-    ),
-    url("magic8-background.png");
+/* AROS DECORATIVOS */
+#startScreen::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border: 2px solid rgba(255, 105, 210, 0.35);
+  border-radius: 50%;
+  box-shadow:
+    0 0 25px #ff48c8,
+    inset 0 0 30px #ff48c833;
+  top: -150px;
+  left: -130px;
+  pointer-events: none;
+}
 
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
+/* ESTRELLAS Y BRILLOS */
+#startScreen::after {
+  content: "✦      ✧        ✦      ✧";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  color: #ff9cde;
+  font-size: 25px;
+  text-shadow: 0 0 15px #ff35b9;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* CONTENIDO SIEMPRE ENCIMA */
+#startScreen > * {
+  position: relative;
+  z-index: 2;
 }
 
 #startScreen.hidden {
