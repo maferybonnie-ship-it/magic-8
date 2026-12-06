@@ -15,23 +15,31 @@
 
 body {
   min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
   background: #100914;
   color: white;
   font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
+  display: block;
   overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 .app {
   width: 100%;
-  max-width: 480px;
+  max-width: none;
   min-height: 100vh;
-  padding: 30px 22px;
+  padding: 40px 5%;
+  margin: 0 auto;
   text-align: center;
   background:
     radial-gradient(ellipse at top, #522044 0%, transparent 60%),
     #100914;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
 }
 
 .logo {
@@ -59,16 +67,28 @@ body {
 
 input {
   width: 100%;
-  margin-top: 12px;
-  padding: 17px;
-  border: 1px solid #e95bb8;
-  border-radius: 15px;
-  background: #251527;
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 22px 25px;
+  border: 2px solid #e95bb8;
+  border-radius: 18px;
+  background: rgba(37, 21, 39, 0.9);
   color: white;
   outline: none;
-  font-size: 15px;
+  font-size: 19px;
+  text-align: center;
+  box-sizing: border-box;
+  box-shadow: 0 0 18px rgba(255, 84, 200, 0.2);
 }
 
+input:focus {
+  border-color: #ff8cde;
+  box-shadow: 0 0 25px rgba(255, 84, 200, 0.5);
+}
+
+input::placeholder {
+  color: #c9a6c3;
+}
 input:focus {
   box-shadow: 0 0 15px #ff4cbd;
 }
@@ -80,21 +100,26 @@ input:focus {
 }
 
 .ball {
-  width: 235px;
-  height: 235px;
+  width: 300px;
+  height: 300px;
+  max-width: 75vw;
+  max-height: 75vw;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 35% 25%, #555 0%, #222 22%, #090909 65%, #000 100%);
+    radial-gradient(circle at 35% 25%, #666 0%, #292929 22%, #090909 65%, #000 100%);
   box-shadow:
-    0 0 20px #ff54c8,
-    0 0 55px #b52b89,
-    inset -15px -15px 25px #000;
+    0 0 30px #ff54c8,
+    0 0 75px #b52b89,
+    0 0 120px #7d1d68,
+    inset -18px -18px 30px #000;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  margin: 35px auto;
+  flex-shrink: 0;
 }
-
+  
 .window {
   width: 112px;
   height: 112px;
@@ -108,11 +133,19 @@ input:focus {
 }
 
 .answer {
-  font-size: 13px;
-  font-weight: bold;
-  line-height: 1.4;
-  color: white;
-  text-shadow: 0 0 8px white;
+  font-size: clamp(17px, 2.5vw, 25px);
+  font-weight: 900;
+  line-height: 1.5;
+  color: #ffffff;
+  text-align: center;
+  text-shadow:
+    0 0 8px #ff54c8,
+    0 0 18px #ff54c8,
+    0 0 30px #b52b89;
+  padding: 12px;
+  max-width: 90%;
+  overflow-wrap: break-word;
+  animation: answerGlow 2s infinite alternate;
 }
 
 .shake {
@@ -390,9 +423,6 @@ button:active {
 
 </div>
   
-function backToMenu() {
-  document.getElementById("startScreen").classList.remove("hidden");
-}
 <script>
 const answers = [
   "Definitivamente sí",
@@ -538,6 +568,9 @@ function clearHistory() {
   
 function startGame() {
   document.getElementById("startScreen").classList.add("hidden");
+}
+  function backToMenu() {
+  document.getElementById("startScreen").classList.remove("hidden");
 }
 </script>
 
