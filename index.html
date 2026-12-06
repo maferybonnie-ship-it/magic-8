@@ -170,15 +170,182 @@ button:active {
   color: #a58b9e;
   font-size: 12px;
 }
+  
+/* =================================
+   MAGIC 8 - PINK EFFECTS
+================================= */
+
+.ball {
+  transition: filter .3s, box-shadow .3s;
+}
+
+.ball::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 2px solid #ff70d4;
+  opacity: .35;
+  animation: pinkAura 3s ease-in-out infinite;
+}
+
+.ball::after {
+  content: "✦";
+  position: absolute;
+  top: 12px;
+  right: 35px;
+  color: #ffb6e8;
+  font-size: 24px;
+  text-shadow: 0 0 15px #ff40bc;
+  animation: sparkle 2s infinite;
+}
+
+@keyframes pinkAura {
+  0%,100% {
+    transform: scale(1);
+    opacity: .2;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: .8;
+  }
+}
+
+@keyframes sparkle {
+  0%,100% {
+    opacity: .3;
+    transform: rotate(0deg) scale(.8);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(90deg) scale(1.4);
+  }
+}
+
+/* Aparición de la respuesta */
+
+.answer {
+  animation: answerGlow .8s ease;
+}
+
+@keyframes answerGlow {
+  from {
+    opacity: 0;
+    transform: scale(.3);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Brillo al consultar */
+
+.ball.consulting {
+  box-shadow:
+    0 0 30px #ff54c8,
+    0 0 70px #ff35b9,
+    0 0 110px #a51bff,
+    inset -15px -15px 25px #000;
+}
+  .counter {
+  color: #dba1d0;
+  font-size: 11px;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+#clearHistory {
+  margin-top: 15px;
+  background: linear-gradient(135deg,#382033,#6e2855);
+  border: 1px solid #e95bb8;
+  font-size: 11px;
+  padding: 13px;
+  box-shadow: none;
+}
+  
+/* START SCREEN */
+
+#startScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background:
+    radial-gradient(circle at center, #552044, #160b19 75%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+}
+
+.start-logo {
+  font-size: 55px;
+  font-weight: 1000;
+  letter-spacing: 5px;
+  color: #ff78d2;
+  text-shadow: 0 0 15px #ff35b9, 0 0 40px #ff35b9;
+}
+
+.start-ball {
+  font-size: 125px;
+  margin: 35px 0;
+  filter: drop-shadow(0 0 25px #ff42bd);
+  animation: floatingBall 3s ease-in-out infinite;
+}
+
+@keyframes floatingBall {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-18px) rotate(5deg); }
+}
+
+#startScreen p {
+  color: #ffc1e9;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 30px;
+}
+
+#startScreen button {
+  max-width: 300px;
+}
+
+.start-footer {
+  position: absolute;
+  bottom: 30px;
+  color: #bd83b1;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+#startScreen.hidden {
+  display: none;
+}
 </style>
 </head>
 
 <body>
 
 <div class="app">
+  
+<div id="startScreen">
+  <div class="start-logo">MAGIC 8</div>
+  <div class="start-ball">🎱</div>
+  <p>THE ANSWER IS WAITING...</p>
+
+  <button onclick="startGame()">
+    ✦ START GAME ✦
+  </button>
+
+  <div class="start-footer">♡ MADE FOR THE CURIOUS ♡</div>
+</div>
 
   <div class="logo">MAGIC 8</div>
   <div class="subtitle">YOUR FUTURE IS WAITING</div>
+  
 
   <div class="question">
     ASK THE MAGIC BALL ✦
@@ -200,13 +367,23 @@ button:active {
 
   <div class="history">
     <h2>✧ HISTORIAL</h2>
+    <div class="counter">
+  CONSULTAS REALIZADAS: <span id="totalQuestions">0</span>
+</div>
     <div id="historyList">
       <div class="empty">Todavía no hay respuestas...</div>
     </div>
+
+    <button id="clearHistory" onclick="clearHistory()">
+  ✕ BORRAR HISTORIAL
+</button>
   </div>
 
 </div>
-
+  
+function backToMenu() {
+  document.getElementById("startScreen").classList.remove("hidden");
+}
 <script>
 const answers = [
   "Definitivamente sí",
@@ -231,8 +408,11 @@ const answers = [
   "Sin ninguna duda"
 ];
 
-let history = [];
+let history = JSON.parse(localStorage.getItem("magic8_history")) || [];
 let busy = false;
+  window.addEventListener("DOMContentLoaded", () => {
+  renderHistory();
+});
 
 function shakeBall() {
 
@@ -257,6 +437,7 @@ function shakeBall() {
   ball.classList.remove("shake");
   void ball.offsetWidth;
   ball.classList.add("shake");
+  ball.classList.add("consulting");
 
   setTimeout(() => {
 
@@ -265,13 +446,24 @@ function shakeBall() {
     ];
 
     answer.textContent = result;
+    answer.style.animation = "none";
+void answer.offsetWidth;
+answer.style.animation = "answerGlow .8s ease";
+ball.classList.remove("consulting");
 
     history.unshift({
-      question: question,
-      answer: result
-    });
+  question: question,
+  answer: result,
+  date: new Date().toLocaleString()
+});
 
-    renderHistory();
+// Guardar historial permanentemente
+localStorage.setItem(
+  "magic8_history",
+  JSON.stringify(history)
+);
+
+renderHistory();
 
     button.textContent = "✦ AGITAR LA BOLA ✦";
     busy = false;
@@ -282,6 +474,10 @@ function shakeBall() {
 function renderHistory() {
 
   const list = document.getElementById("historyList");
+    localStorage.setItem(
+    "magic8_history",
+    JSON.stringify(history)
+  );
 
   list.innerHTML = "";
 
@@ -304,6 +500,35 @@ function renderHistory() {
     list.appendChild(div);
 
   });
+}
+  
+function updateCounter() {
+  document.getElementById("totalQuestions").textContent =
+    history.length;
+  updateCounter();
+}
+
+function clearHistory() {
+
+  if (history.length === 0) return;
+
+  const confirmDelete = confirm(
+    "¿Seguro que quieres borrar todo tu historial? 💗"
+  );
+
+  if (!confirmDelete) return;
+
+  history = [];
+
+  localStorage.removeItem("magic8_history");
+
+  renderHistory();
+  updateCounter();
+
+}
+  
+function startGame() {
+  document.getElementById("startScreen").classList.add("hidden");
 }
 </script>
 
